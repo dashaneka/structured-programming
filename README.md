@@ -31,3 +31,4 @@ With a pass mark of 60, two students pass. Change it to 70 and run the program a
 - [Technical presentation](Structured-Python-Rajnish.pdf)
 - [Original presentation hub](rjpy/index.html) and [offline archive](Rajnish-site.zip)
 - [ArrayLab](ArrayLab/README.md) for practicing Python and NumPy. The browser edition loads Pyodide and NumPy on first use. Keep the optional Fedora execution server private.
+- [Python Assignment (`menu.py`)](Python-Assignment/menu.py) — interactive menu program for text processing, quadratic equations, and odd-index averages.
