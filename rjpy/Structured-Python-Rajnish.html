@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Structured Programming in Python • Rajnish</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12162a;color:#131934;font:2.42cqw/1.37 Arial,sans-serif}main{container-type:inline-size;width:min(100vw,177.7778dvh);margin:auto}section{background:#f6f6ef;width:100%;aspect-ratio:16/9;padding:5.7cqw 6.5cqw;display:flex;flex-direction:column;justify-content:center;position:relative;font-size:2.42cqw;overflow:hidden}h1,h2,p,pre{margin:0}h1,h2{letter-spacing:-.057em;line-height:1.01}h1{font-size:10.6cqw}h2{font-size:5.5cqw;margin-bottom:3cqw}p{max-width:75cqw}p+p{margin-top:2cqw}b,strong{color:#4235d4}.blue{background:#4031c8;color:white}.dark{background:#141932;color:white}.blue b,.dark b,em{color:#cbff72;font-style:normal}.blue p{margin-top:4cqw}.pair{display:grid;grid-template-columns:46% 50%;gap:4%;align-items:center}pre{font:2.28cqw/1.62 monospace;letter-spacing:-.035em}small{position:absolute;bottom:2.3cqw;left:6.5cqw;font:1.45cqw monospace;opacity:.72}table{width:100%;border-collapse:collapse;margin-top:3cqw}td{border-top:1px solid #a7a8b7;padding:1.24cqw 0}td:first-child{width:29%;font-weight:bold;color:#4031c8}tr:last-child td{border-bottom:1px solid #a7a8b7}nav{position:absolute;bottom:1cqw;right:4cqw;display:flex}button{font:3cqw Arial;color:inherit;background:none;border:0;padding:.3cqw 1.5cqw;cursor:pointer}button:disabled{opacity:.25}button:hover{opacity:.7}
+@media screen{body{min-height:100dvh;display:grid;place-items:center}.live section:not(.show){display:none}}
+@media screen and (max-aspect-ratio:1/1) and (orientation:portrait){main{width:100vw}section{aspect-ratio:auto;min-height:100dvh;font-size:5.1cqw;padding:10cqw 7cqw 20cqw}h2{font-size:9cqw;margin-bottom:6cqw}.pair{display:flex;flex-direction:column;align-items:stretch;gap:10cqw}pre{font-size:4.5cqw}small{font-size:3.6cqw;bottom:7cqw}button{font-size:9cqw;padding:2cqw 5cqw}nav{bottom:2.5cqw}td{display:block;padding:2cqw 0}td:first-child{width:auto}td+td{border:0}tr:last-child td:first-child{border-bottom:0}table{margin-top:7cqw}}
+@page{size:1280px 720px;margin:0}@media print{main{width:1280px}section{height:720px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}}
+pre{font-size:2.1cqw;line-height:1.52}h3{margin:0 0 1.1cqw;font-size:2.35cqw} .examples{margin-top:3.6cqw;align-items:start} @media screen and (orientation:portrait){pre{font-size:4.2cqw;white-space:pre-wrap}h3{font-size:5cqw}.examples{margin-top:7cqw}}</style><main>
+<section class="blue"><h1 style="font-size:9.5cqw">Structured<br>Programming<br><em>in Python</em></h1><p>Presented by <b>Rajnish</b></p></section>
+<section><h2>How does Python decide<br>what runs next?</h2><p>We call the order in which instructions run <b>control flow</b>. Structured programming uses three basic patterns to organize that flow.</p><table><tr><td>Sequence</td><td>Run steps in order.</td></tr><tr><td>Selection</td><td>Choose a path with <b>if</b> and <b>else</b>.</td></tr><tr><td>Iteration</td><td>Repeat steps with a <b>for</b> or <b>while</b> loop.</td></tr></table></section>
+<section class="dark"><h2>Sequence</h2><p>The class sign-in list has three entries. Did three different students attend?</p><div class="pair examples"><div><pre>sign_ins = [12, 7, 12]
+present = set()
+print(len(present))</pre></div><div><p>First, store the IDs in a list. Then create an empty set to track attendance. Finally, count the IDs in the set.</p></div></div><p style="margin-top:3cqw">The output is <b>0</b>. We haven’t processed any sign-ins yet.</p></section>
+<section><h2>Selection</h2><p>When student 12 signs in, we check whether the set already contains that ID.</p><div class="pair examples"><div><pre>student_id = 12
+<b>if</b> student_id in present:
+    print("Already here")
+<b>else</b>:
+    present.add(student_id)
+    print("Welcome")</pre></div><div><p><b>First visit</b><br>The set is empty, so Python runs the else block and adds 12.</p><p><b>Second visit</b><br>The test is now true. Python prints “Already here”.</p></div></div></section>
+<section class="dark"><h2>Iteration</h2><p>A <b>for</b> loop visits each item in the list, including repeated IDs.</p><div class="pair examples"><div><h3>Python</h3><pre>sign_ins = [12, 7, 12]
+<b>for</b> student_id in sign_ins:
+    print(student_id)
+print("Done")</pre></div><div><h3>Output</h3><pre>12
+7
+12
+<b>Done</b></pre></div></div><p style="margin-top:2.5cqw">The indented line runs three times. The last line runs once, after the loop ends.</p></section>
+<section><h2>The attendance program</h2><pre style="line-height:1.32">sign_ins = [12, 7, 12]
+present = set()
+
+<b>for</b> student_id in sign_ins:
+    <b>if</b> student_id in present:
+        print("Already here")
+    <b>else</b>:
+        present.add(student_id)
+        print("Welcome")
+
+print("Students present:", len(present))</pre></section>
+<section class="blue"><h2>Three sign-ins, <em>two students</em></h2><p style="margin:0">Trace the loop one step at a time. The set stores each ID once, and the condition lets us greet returning students differently.</p><table><tr><td style="color:white">Student ID</td><td>Already in set?</td><td>Message</td><td>Set after step</td></tr><tr><td style="color:white">12</td><td>No</td><td>Welcome</td><td>{12}</td></tr><tr><td style="color:white">7</td><td>No</td><td>Welcome</td><td>{7, 12}</td></tr><tr><td style="color:white">12</td><td>Yes</td><td>Already here</td><td><b>{7, 12}</b></td></tr></table></section>
+<section><h2>Readable loops and conditions</h2><p>Which loop is easier to follow?</p><div class="pair examples" style="grid-template-columns:40% 56%"><div><h3>Before</h3><pre>s=set()
+for x in sign_ins:
+ if x not in s:s.add(x)</pre></div><div><h3><b>After</b></h3><pre>present = set()
+for student_id in sign_ins:
+    if student_id not in present:
+        present.add(student_id)</pre></div></div><p style="margin-top:3cqw">Use clear names and four spaces per indentation level.</p></section>
+<section class="dark"><h2>What if we only need<br>the final count?</h2><pre>sign_ins = [12, 7, 12]
+present = <b>set(sign_ins)</b>
+print(len(present))</pre><p style="margin-top:3cqw">Python builds a set of unique IDs directly from the list. The result is still <b>2</b>.</p><p>Use a loop and a condition when each arrival needs a message. For a count alone, a simple sequence is enough.</p></section>
+</main><script>
+const slides=[...document.querySelectorAll('section')];let n=0,start;
+function go(i){n=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('show',j===n));window.scrollTo(0,0)}
+slides.forEach((s,i)=>{s.insertAdjacentHTML('beforeend','<small>0'+(i+1)+' / 09</small><nav><button aria-label="Previous slide" '+(i===0?'disabled':'')+'>←</button><button aria-label="Next slide" '+(i===8?'disabled':'')+'>→</button></nav>');s.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>go(i+2*k-1))});
+go(0);document.body.classList.add('live');
+onkeydown=e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')return;let d=['ArrowRight','PageDown',' '].includes(e.key)?1:['ArrowLeft','PageUp'].includes(e.key)?-1:0;if(d){e.preventDefault();go(n+d)}};
+ontouchstart=e=>start=e.touches[0];ontouchend=e=>{let t=e.changedTouches[0],x=start.clientX-t.clientX;if(Math.abs(x)>Math.max(45,Math.abs(start.clientY-t.clientY)))go(n+Math.sign(x))}
+</script></html>

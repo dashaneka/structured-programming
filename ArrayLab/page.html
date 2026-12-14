@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><title>ArrayLab · Python</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111422;color:#f5f6ff;font:15px system-ui,sans-serif;color-scheme:dark;--edge:#33374c;--mint:#64e6c1;--lav:#b7a2ff;--muted:#a0abc4;--mono:"JetBrains Mono",monospace}main{max-width:1340px;margin:auto;padding:0 4vw 30px}
+header,nav,.row,.bar,footer{display:flex;align-items:center;gap:12px}header{height:85px}strong{font:bold 25px "Trebuchet MS",sans-serif;letter-spacing:-1px}strong span,.number,.boolean{color:var(--mint)}svg{width:34px}small,footer{color:var(--muted);font-size:13px}.push{margin-left:auto}button,select,summary{font:600 14px system-ui;color:inherit;cursor:pointer}button,select{border-radius:9px;border:1px solid #40465e;background:#262b40;padding:10px 14px;min-height:42px}button:hover,select:hover{border-color:var(--lav)}button:disabled{opacity:.6}#run{background:var(--mint);color:#152438;border:none;padding-inline:22px}#run:hover{background:#99f9d8}nav{margin:8px 0 18px}section{display:grid;grid-template-columns:1.22fr 1fr;gap:18px;min-height:calc(100dvh - 210px)}article{border:1px solid var(--edge);border-radius:16px;overflow:hidden;background:#1b1f31;min-width:0;display:flex;flex-direction:column}.bar{padding:0 18px;min-height:54px;border-bottom:1px solid var(--edge);font-weight:600}.bar b,.keyword,.builtin{color:var(--lav)}.bar button{background:none;border:0;color:var(--muted);padding:4px}.bar button:hover{color:white}
+.edit{position:relative;flex:1;min-height:340px;background:#161a2a;overflow:hidden}.edit:focus-within{box-shadow:inset 3px 0 var(--lav)}textarea,pre,#lines{font:15px/1.8 var(--mono);font-variant-ligatures:none;tab-size:4;margin:0;white-space:pre}#code,#paint{position:absolute;left:44px;top:0;width:calc(100% - 44px);height:100%;padding:18px 12px;border:none;resize:none;overflow:auto}#code{background:transparent;color:transparent;caret-color:white;outline:none;-webkit-text-fill-color:transparent}#code::selection{background:#8581ff50}#paint{pointer-events:none;overflow:hidden}#lines{padding:18px 0;text-align:right;width:39px;color:#747e9b;position:absolute}.comment{color:#929fbd;font-style:italic}.string{color:#ffcb89}.operator,.function{color:#fd93b4}.punctuation{color:#aab4d5}
+details{padding:14px 18px;border-top:1px solid var(--edge)}summary{color:var(--muted)}#stdin{width:100%;background:#111422;display:block;margin-top:10px;padding:6px}aside{display:grid;grid-template-rows:auto 1fr;gap:18px;min-width:0}#out{padding:18px;min-height:155px;max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#c5ffed;background:#161a2a}.bad{color:#ff99af!important}#view{padding:20px;overflow:auto}#array{padding:6px;max-width:46%;min-height:34px;color:var(--mint);font-family:var(--mono)}table{border-spacing:5px;font:15px var(--mono);margin:10px auto;width:100%}td,th{text-align:center;padding:5px}th{font-size:12px;color:var(--muted);font-weight:400}td{height:50px;border-radius:8px;background:var(--lav);color:#10192a;font-weight:bold}footer{margin-top:14px}#keys{display:none}dialog{background:#20253b;border:1px solid var(--edge);border-radius:14px;width:min(90%,360px)}dialog::backdrop{background:#080917cc}input{width:100%;font-size:16px;padding:10px;margin:16px 0}#state{color:var(--mint)}
+@media(max-width:800px){header{height:64px}nav{gap:7px;margin:2px 0 12px}button,select,#run{padding:8px 10px}nav select{min-width:0;max-width:44%}section,aside{display:flex;flex-direction:column;gap:12px}.edit{min-height:310px;height:42dvh;flex:auto}#keys{display:flex;overflow:auto;gap:5px;padding:6px}#keys button{min-width:38px;font:16px var(--mono);padding:4px}#lines{width:25px}#code,#paint{left:30px;width:calc(100% - 30px);padding:12px 4px}#lines{padding-top:12px}textarea,pre,#lines{font-size:14px}.bar{padding:0 12px;min-height:46px}#view,#out{padding:12px}#out{min-height:96px}footer span{display:none}main{padding:0 10px 22px}strong{font-size:22px}small{font-size:12px}header{gap:7px}td{height:42px}}
+</style>
+<main>
+<header><svg viewBox="0 0 36 36" fill="#64e6c1"><rect width="15" height="15" rx="4"/><rect y="19" width="15" height="15" rx="4" fill="#b7a2ff"/><rect x="19" y="19" width="15" height="15" rx="4"/><rect x="19" width="15" height="15" rx="4" fill="#ffcb89" transform="rotate(12 26 7)"/></svg><strong>Array<span>Lab</span></strong><small class="push" id="mode"></small></header>
+<nav><select id="examples" aria-label="Load example"><option value="">Examples</option></select><button id="save">Save .py</button><button class="push" id="run">▶ Run code</button></nav>
+<section><article><div class="bar"><b>Py</b> main.py <small class="push" id="saved"></small><button id="undo">Undo</button></div>
+<div class="edit"><div id="lines"></div><pre id="paint" aria-hidden="true"></pre><textarea id="code" aria-label="Python code" wrap="off" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea></div>
+<div id="keys"></div><details><summary>Input for input()</summary><textarea id="stdin" aria-label="Standard input" placeholder="One answer per line"></textarea></details></article>
+<aside><article><div class="bar"><b>&gt;_</b> Output <small id="state" class="push"></small><button id="clear">Clear</button></div><pre id="out" aria-live="polite">Press Run code to see your result.</pre></article>
+<article><div class="bar"><b>▦</b> Array viewer<select id="array" class="push" aria-label="Array variable" hidden></select></div><div id="view"><small>Run a 1D or 2D NumPy array to see its values here.</small></div></article></aside></section>
+<footer><small id="version">Python · NumPy</small><span class="push">Ctrl + Enter to run</span></footer></main>
+<dialog id="auth"><form method="dialog"><b>Unlock Fedora runner</b><input type="password" id="pass" aria-label="Temporary password" placeholder="Password chosen at startup" autocomplete="off"><div class="row"><button type="button" onclick="document.getElementById('auth').close('cancel')">Cancel</button><button value="ok" class="push">Unlock & run</button></div></form></dialog>
+<script>window.Prism={manual:true};/*PRISM*/</script>
+<script>
+const $=id=>document.getElementById(id),code=$('code'),paint=$('paint'),out=$('out'),pick=$('array'),view=$('view'),local=location.protocol==='file:'||location.protocol==='content:';
+$('mode').textContent=local?'Python in browser':'Fedora · Python';
+const samples={
+'Reshape':`import numpy as np
+
+# Make a 3 × 4 matrix
+a = np.arange(1, 13).reshape(3, 4)
+print(a)
+
+# Average of each row
+print("Row means", a.mean(axis=1))`,
+'Slicing':`import numpy as np
+
+a = np.arange(12).reshape(3, 4)
+# All rows, first two columns
+left = a[:, :2]
+print(left)`,
+'Filtering':`import numpy as np
+
+scores = np.array([42, 81, 55, 94])
+passed = scores[scores >= 50]
+print(passed)`,
+'Broadcasting':`import numpy as np
+
+a = np.array([[1, 2], [3, 4]])
+offset = np.array([10, 20])
+result = a + offset
+print(result)`,
+'Loops & sets':`names = ["Ali", "Sam", "Ali"]
+for name in sorted(set(names)):
+    print("Hello", name)`,
+'Blank file':''};
+const initial=samples.Reshape, historyList=[];
+for(let name of Object.keys(samples)) $('examples').add(new Option(name,name));
+function sync(){paint.scrollTop=code.scrollTop;paint.scrollLeft=code.scrollLeft;$('lines').style.top=-code.scrollTop+'px'}
+function draw(){
+ paint.innerHTML=Prism.highlight(code.value+'\n',Prism.languages.python,'python');
+ $('lines').textContent=code.value.split('\n').map((_,i)=>i+1).join('\n');sync();
+ try{localStorage.setItem('lab.v1',code.value);$('saved').textContent='Saved here'}catch{$('saved').textContent='Session only'}
+ $('undo').disabled=!historyList.length
+}
+let prev;try{prev=localStorage.getItem('lab.v1')}catch{}
+code.value=prev??initial;draw();code.onscroll=sync;
+function remember(){historyList.push(code.value);if(historyList.length>80)historyList.shift()}
+code.onbeforeinput=remember;code.oninput=()=>{draw();stale()};
+function stale(){if($('state').textContent)$('state').textContent='Edited'}
+$('undo').onclick=()=>{if(historyList.length){code.value=historyList.pop();draw();stale()}};
+$('examples').onchange=e=>{if(e.target.value){remember();code.value=samples[e.target.value];e.target.selectedIndex=0;draw();clearResult()}};
+function insert(s){remember();code.setRangeText(s,code.selectionStart,code.selectionEnd,'end');code.focus();draw();stale()}
+code.onkeydown=e=>{if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();insert('    ')}
+else if(e.key==='Enter'){e.preventDefault();if(e.ctrlKey||e.metaKey)$('run').click();else{let line=code.value.slice(0,code.selectionStart).split('\n').pop();insert('\n'+line.match(/^ */)[0]+(line.trimEnd().endsWith(':')?'    ':''))}}};
+for(let k of ['⇥','(',')','[',']',':',',','=','"','_','#','+','*','/']){
+ let b=document.createElement('button');b.textContent=k;b.onmousedown=e=>e.preventDefault();b.onclick=()=>insert(k==='⇥'?'    ':k);$('keys').append(b)}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code.value],{type:'text/plain'}));a.download='main.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+let arrays=[];
+function show(){
+ view.replaceChildren();let a=arrays[pick.selectedIndex];let info=document.createElement('small');view.append(info);
+ if(!a){info.textContent='Assign a 1D or 2D NumPy array to a variable to inspect it.';return}
+ info.textContent='shape ('+a.shape.join(', ')+(a.shape.length===1?',':'')+')  ·  '+a.dtype+(a.shape.some(x=>x>12)?'  ·  first 12 per axis':'');
+ let t=document.createElement('table'),rows=a.cells,nums=rows.flat().map(Number).filter(Number.isFinite),lo=Math.min(...nums),hi=Math.max(...nums);
+ if(!rows.length||!rows[0].length){info.textContent+=' · empty';return}
+ let h=t.insertRow();for(let i=-1;i<rows[0].length;i++)h.appendChild(document.createElement('th')).textContent=i<0?'':i;
+ rows.forEach((r,i)=>{let tr=t.insertRow();tr.appendChild(document.createElement('th')).textContent=a.shape.length===1?'':i;r.forEach(v=>{let td=tr.insertCell();td.textContent=v;let f=(Number(v)-lo)/(hi-lo);if(Number.isFinite(f))td.style.background='hsl('+(258-94*f)+' 78% '+(81-12*f)+'%)'})});view.append(t)
+}
+pick.onchange=show;
+function render(r,label){
+ out.textContent=(r.output||'')+(r.error?'\n'+r.error:'')||'Finished without printed output.';out.classList.toggle('bad',!!r.error);
+ $('state').textContent=r.error?'Error':label;arrays=r.arrays||[];pick.replaceChildren();arrays.forEach((a,i)=>pick.add(new Option(a.name,i)));if(arrays.length)pick.selectedIndex=0;pick.hidden=!arrays.length;show();if(r.version)$('version').textContent='Python · NumPy '+r.version
+}
+function clearResult(){render({output:' '},'')}
+$('clear').onclick=clearResult;
+if(code.value===initial)render(/*DEMO*/,'Example');
+let worker,pass='';
+const runner=/*RUNNER*/;
+function browserRun(data){
+ return new Promise((resolve,reject)=>{
+ const script=`onmessage=async e=>{try{
+ if(!self.py){importScripts('https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js');
+ self.py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'});
+ await py.loadPackage('numpy');py.runPython(e.data.runner)}
+ py.globals.set('payload',e.data.body);
+ postMessage(JSON.parse(py.runPython("json.dumps(execute(json.loads(payload)))")))
+ }catch(error){postMessage({error:String(error)})}}`;
+ if(!worker){
+ let url=URL.createObjectURL(new Blob([script],{type:'text/javascript'}));worker=new Worker(url);URL.revokeObjectURL(url)
+ }
+ let timer=setTimeout(()=>{worker.terminate();worker=null;reject(Error('Timed out. Check your internet connection or shorten the loop.'))},60000);
+ worker.onmessage=e=>{clearTimeout(timer);resolve(e.data)};
+ worker.onerror=()=>{clearTimeout(timer);worker.terminate();worker=null;reject(Error('Could not load Python. Open this HTML in Chrome with internet access.'))};
+ worker.postMessage({runner,body:JSON.stringify(data)})
+ })
+}
+async function nativeRun(data){
+ if(!pass){
+ const auth=$('auth');auth.returnValue='cancel';auth.showModal();$('pass').focus();
+ await new Promise(done=>auth.onclose=done);pass=auth.returnValue==='ok'?$('pass').value:'';$('pass').value='';
+ if(!pass)throw Error('Runner locked.')
+ }
+ let res=await fetch('/run',{method:'POST',headers:{'Content-Type':'application/json','X-Lab':pass},body:JSON.stringify(data),signal:AbortSignal.timeout(16000)});
+ if(res.status===401){pass='';throw Error('Password incorrect. Press Run code to retry.')}
+ if(!res.ok)throw Error(res.status===429?'Runner busy. Try again.':res.status===413?'Code and input exceed 64 KB.':'Run stopped. Check the 10 second time limit, memory and output size.');
+ return res.json()
+}
+$('run').onclick=async()=>{
+ let btn=$('run'),data={code:code.value,stdin:$('stdin').value};btn.disabled=true;btn.textContent='Running…';
+ $('state').textContent=local&&!worker?'Loading NumPy…':'Running…';
+ try{let r=await (local?browserRun:nativeRun)(data);render(r,code.value===data.code?'Done':'Edited')}
+ catch(e){render({error:e.message},'')}
+ finally{btn.disabled=false;btn.textContent='▶ Run code';if(innerWidth<=800)out.scrollIntoView({block:'nearest'})}
+}
+</script></html>

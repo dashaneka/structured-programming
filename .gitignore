@@ -1,0 +1,8 @@
+.vercel/
+__pycache__/
+*.py[cod]
+.env*
+.venv/
+*.pem
+*.key
+.DS_Store

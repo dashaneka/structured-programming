@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Structured Programming • Rajnish</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#12162a;color:#131934;font:2.42cqw/1.37 Arial,sans-serif}main{container-type:inline-size;width:min(100vw,177.7778dvh);margin:auto}section{background:#f6f6ef;width:100%;aspect-ratio:16/9;padding:5.7cqw 6.5cqw;display:flex;flex-direction:column;justify-content:center;position:relative;font-size:2.42cqw;overflow:hidden}h1,h2,p,pre{margin:0}h1,h2{letter-spacing:-.057em;line-height:1.01}h1{font-size:10.6cqw}h2{font-size:5.5cqw;margin-bottom:3cqw}p{max-width:75cqw}p+p{margin-top:2cqw}b,strong{color:#4235d4}.blue{background:#4031c8;color:white}.dark{background:#141932;color:white}.blue b,.dark b,em{color:#cbff72;font-style:normal}.blue p{margin-top:4cqw}.pair{display:grid;grid-template-columns:46% 50%;gap:4%;align-items:center}pre{font:2.28cqw/1.62 monospace;letter-spacing:-.035em}small{position:absolute;bottom:2.3cqw;left:6.5cqw;font:1.45cqw monospace;opacity:.72}table{width:100%;border-collapse:collapse;margin-top:3cqw}td{border-top:1px solid #a7a8b7;padding:1.24cqw 0}td:first-child{width:29%;font-weight:bold;color:#4031c8}tr:last-child td{border-bottom:1px solid #a7a8b7}nav{position:absolute;bottom:1cqw;right:4cqw;display:flex}button{font:3cqw Arial;color:inherit;background:none;border:0;padding:.3cqw 1.5cqw;cursor:pointer}button:disabled{opacity:.25}button:hover{opacity:.7}
+@media screen{body{min-height:100dvh;display:grid;place-items:center}.live section:not(.show){display:none}}
+@media screen and (max-aspect-ratio:1/1) and (orientation:portrait){main{width:100vw}section{aspect-ratio:auto;min-height:100dvh;font-size:5.1cqw;padding:10cqw 7cqw 20cqw}h2{font-size:9cqw;margin-bottom:6cqw}.pair{display:flex;flex-direction:column;align-items:stretch;gap:10cqw}pre{font-size:4.5cqw}small{font-size:3.6cqw;bottom:7cqw}button{font-size:9cqw;padding:2cqw 5cqw}nav{bottom:2.5cqw}td{display:block;padding:2cqw 0}td:first-child{width:auto}td+td{border:0}tr:last-child td:first-child{border-bottom:0}table{margin-top:7cqw}}
+@page{size:1280px 720px;margin:0}@media print{main{width:1280px}section{height:720px;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}nav{display:none}}
+</style><main>
+<section class="blue"><h1>Structured<br><em>Programming</em></h1><p>Presented by <b>Rajnish</b></p></section>
+<section><h2>What happens next?</h2><p>Structured programming organizes code around three ways to control which instruction runs next.</p>
+<table><tr><td>Sequence</td><td>Run the steps in order.</td></tr><tr><td>Selection</td><td>Choose a path based on a condition.</td></tr><tr><td>Iteration</td><td>Repeat a set of steps.</td></tr></table></section>
+<section class="dark"><div class="pair"><div><h2>Sequence</h2><p>A quiz app needs to show a student’s score.</p><p>First it stores the number of correct answers and the total. Then it calculates the percentage and prints it.</p></div><pre>correct = <b>4</b>
+total = <b>5</b>
+score = correct / total * 100
+print(score)
+
+<b>Output</b>
+80.0</pre></div></section>
+<section><div class="pair"><div><h2>Selection</h2><p>A score of 60% or higher earns a pass.</p><p>Python checks the condition after <b>if</b>. When it’s false, Python runs the <b>else</b> block.</p></div><pre><b>if</b> score >= 60:
+    print("Pass")
+<b>else</b>:
+    print("Try again")
+
+<b>Output for 80%</b>
+Pass</pre></div></section>
+<section class="dark"><div class="pair"><div><h2>Iteration</h2><p>What if three students take the quiz?</p><p>A <b>for</b> loop takes one score at a time. It stops after the last score.</p></div><pre>scores = [80, 40, 60]
+<b>for</b> score <b>in</b> scores:
+    print(score)
+
+<b>Output</b>
+80
+40
+60</pre></div></section>
+<section><h2>How many students pass?</h2><p>The app starts the count at zero. Each time a score meets the pass mark, the app adds one.</p><pre style="margin-top:3cqw">passed = 0
+<b>for</b> score <b>in</b> [80, 40, 60]:
+    <b>if</b> score >= 60:
+        passed = passed + 1
+print(passed)</pre></section>
+<section class="blue"><h2><em>Two</em> students pass</h2><p style="margin:0">The condition includes 60 because <b>>=</b> means “greater than or equal to.”</p><table><tr><td style="color:white">Score</td><td>At least 60?</td><td>Pass count</td></tr><tr><td style="color:white">80</td><td>Yes</td><td>1</td></tr><tr><td style="color:white">40</td><td>No</td><td>1</td></tr><tr><td style="color:white">60</td><td>Yes</td><td><b>2</b></td></tr></table></section>
+<section class="dark"><h2>What if the pass mark<br>rises to <em>70%</em>?</h2><pre>    <b>if</b> score >= <b>70</b>:
+        passed = passed + 1</pre><p style="margin-top:3cqw">Only 80 now qualifies. The count drops from two to one.</p><p>The rule lives in one condition, so we can change it without touching the loop or the order of the steps.</p></section>
+</main><script>
+const slides=[...document.querySelectorAll('section')];let n=0,start;
+function go(i){n=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle('show',j===n));window.scrollTo(0,0)}
+slides.forEach((s,i)=>{s.insertAdjacentHTML('beforeend','<small>0'+(i+1)+' / 08</small><nav><button aria-label="Previous slide" '+(i===0?'disabled':'')+'>←</button><button aria-label="Next slide" '+(i===7?'disabled':'')+'>→</button></nav>');s.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>go(i+2*k-1))});
+go(0);document.body.classList.add('live');
+onkeydown=e=>{if(e.target.tagName==='BUTTON'&&e.key===' ')return;let d=['ArrowRight','PageDown',' '].includes(e.key)?1:['ArrowLeft','PageUp'].includes(e.key)?-1:0;if(d){e.preventDefault();go(n+d)}};
+ontouchstart=e=>start=e.touches[0];ontouchend=e=>{let t=e.changedTouches[0],x=start.clientX-t.clientX;if(Math.abs(x)>Math.max(45,Math.abs(start.clientY-t.clientY)))go(n+Math.sign(x))}
+</script></html>
